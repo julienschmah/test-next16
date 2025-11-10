@@ -14,7 +14,7 @@ import { withSubdomainMiddleware } from './app/middleware/subdomains';
  * - http://api.localhost:3000 (API)
  * - http://admin.localhost:3000 (Admin)
  */
-export function middleware(request: NextRequest): NextResponse {
+export function proxy(request: NextRequest): NextResponse {
   // 1. Processar subdomínio
   const response = withSubdomainMiddleware(request);
 
