@@ -1,10 +1,3 @@
-/**
- * 🎣 Hooks Index
- *
- * Export centralizado de todos os hooks
- * Importar: import { useAsync, useAuth } from '@/app/hooks'
- */
-
 export { useAsync } from "./useAsync";
 export type { default as useAsyncType } from "./useAsync";
 

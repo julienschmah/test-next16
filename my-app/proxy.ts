@@ -5,22 +5,19 @@ import { withSubdomainMiddleware } from './app/middleware/subdomains';
  * Proxy Middleware do Next.js 16
  *
  * Processa:
- * - Extração de subdomínios
+ * - Extração de subdomínios (reservados e dinâmicos)
+ * - Busca de empresas no backend
  * - Validação de subdomínios
  * - Contexto de subdomínio para requisições
- *
- * @example Urls suportadas:
- * - http://localhost:3000 (app principal)
- * - http://api.localhost:3000 (API)
- * - http://admin.localhost:3000 (Admin)
  */
-export function proxy(request: NextRequest): NextResponse {
-  // 1. Processar subdomínio
-  const response = withSubdomainMiddleware(request);
+export async function proxy(request: NextRequest): Promise<NextResponse> {
+  // 1. Processar subdomínio (aguarda busca de empresa se necessário)
+  const response = await withSubdomainMiddleware(request);
 
   // 2. Adicionar headers customizados
   response.headers.set('x-url', request.url);
   response.headers.set('x-pathname', request.nextUrl.pathname);
+  response.headers.set('x-timestamp', new Date().toISOString());
 
   return response;
 }

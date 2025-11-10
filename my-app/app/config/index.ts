@@ -254,7 +254,7 @@ export const PAGINATION = {
 // API
 // ============================================
 export const API_CONFIG = {
-  baseUrl: process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000/api",
+  baseUrl: process.env["NEXT_PUBLIC_API_URL"] || "http://localhost:3000/api",
   timeout: 30000, // 30 segundos
   retries: 3,
   retryDelay: 1000, // 1 segundo
@@ -264,11 +264,11 @@ export const API_CONFIG = {
 // FEATURE FLAGS
 // ============================================
 export const FEATURES = {
-  enableAnalytics: process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true",
+  enableAnalytics: process.env["NEXT_PUBLIC_ENABLE_ANALYTICS"] === "true",
   enableDarkMode: true,
   enableNotifications: true,
-  enableSocialLogin: process.env.NEXT_PUBLIC_ENABLE_SOCIAL_LOGIN === "true",
-  enablePWA: process.env.NEXT_PUBLIC_ENABLE_PWA === "true",
+  enableSocialLogin: process.env["NEXT_PUBLIC_ENABLE_SOCIAL_LOGIN"] === "true",
+  enablePWA: process.env["NEXT_PUBLIC_ENABLE_PWA"] === "true",
 } as const;
 
 // ============================================
@@ -317,10 +317,10 @@ export const DARK_MODE = {
 // MONITORAMENTO (Errors, Analytics, etc)
 // ============================================
 export const MONITORING = {
-  sentryDsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
-  enableSentry: process.env.NEXT_PUBLIC_ENABLE_SENTRY === "true",
-  environment: process.env.NODE_ENV,
-  version: process.env.NEXT_PUBLIC_APP_VERSION || "1.0.0",
+  sentryDsn: process.env["NEXT_PUBLIC_SENTRY_DSN"],
+  enableSentry: process.env["NEXT_PUBLIC_ENABLE_SENTRY"] === "true",
+  environment: process.env["NODE_ENV"],
+  version: process.env["NEXT_PUBLIC_APP_VERSION"] || "1.0.0",
 } as const;
 
 // ============================================

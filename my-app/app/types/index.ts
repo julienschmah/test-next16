@@ -145,23 +145,75 @@ export interface PaginationParams {
 }
 
 // ============================================
-// SUBDOMÍNIOS
+// EMPRESAS & SUBDOMÍNIOS
 // ============================================
 
 /**
- * Configuração de subdomínio
+ * Plano da Empresa
+ */
+export type CompanyPlan = 'starter' | 'professional' | 'enterprise';
+
+/**
+ * Dados da Empresa (dinâmico por subdomínio)
+ */
+export interface Company {
+  /** ID único da empresa */
+  id: string;
+  /** Nome da empresa */
+  name: string;
+  /** Slug único (usado no subdomínio) */
+  slug: string;
+  /** Subdomínio */
+  subdomain: string;
+  /** URL base */
+  baseUrl: string;
+  /** Está ativa? */
+  isActive: boolean;
+  /** Plano */
+  plan: CompanyPlan;
+  /** Logo */
+  logo?: string;
+  /** Descrição */
+  description?: string;
+  /** Data de criação */
+  createdAt: Date;
+  /** Data de atualização */
+  updatedAt: Date;
+}
+
+/**
+ * Informações de Empresa no Config
+ */
+export interface CompanyInfo {
+  id: string;
+  name: string;
+  slug: string;
+  plan: CompanyPlan;
+}
+
+/**
+ * Tipo de Subdomínio (reservado ou empresa)
+ */
+export type SubdomainType = 'system' | 'company';
+
+/**
+ * Configuração de Subdomínio
  */
 export interface SubdomainConfig {
-  /** Nome do subdomínio (ex: 'api', 'admin', 'app') */
+  /** Nome do subdomínio (ex: 'api', 'admin', 'app', 'acme') */
   name: string;
   /** URL base do subdomínio */
   baseUrl: string;
   /** Está ativo? */
   isActive: boolean;
+  /** Funcionalidades habilitadas */
+  features: string[];
+  /** Tipo de subdomínio */
+  type: SubdomainType;
+  /** Informações da empresa (se type='company') */
+  company?: CompanyInfo;
   /** Descrição */
   description?: string;
-  /** Funcionalidades habilitadas */
-  features?: string[];
 }
 
 /**
@@ -169,13 +221,13 @@ export interface SubdomainConfig {
  */
 export interface SubdomainContext {
   /** Nome do subdomínio atual */
-  subdomain: string | null;
+  subdomain: string;
   /** Host completo */
   host: string;
   /** Protocolo */
   protocol: "http" | "https";
   /** Configuração do subdomínio */
-  config?: SubdomainConfig;
+  config: SubdomainConfig;
 }
 
 // ============================================

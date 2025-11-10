@@ -8,7 +8,9 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
 
   // React Compiler para memoização automática
-  reactCompiler: true,
+  // ⚠️ Nota: Experimental - desabilitado por padrão
+  // Para habilitar: reactCompiler: true (requer babel-plugin-react-compiler)
+  reactCompiler: false,
 
   // Turbopack File System Cache para builds mais rápidos
   experimental: {
